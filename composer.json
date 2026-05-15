@@ -1,8 +1,27 @@
 {
-    "name": "three-oh-eight/laravel-payflo",
-    "description": "Laravel SDK for the Payflo invoicing & tax API",
+    "name": "three_oh_eight/laravel-payflo",
+    "description": "Laravel SDK for the Payflo invoicing and EU VAT API",
     "type": "library",
     "license": "MIT",
+    "keywords": [
+        "laravel",
+        "payflo",
+        "vat",
+        "invoicing",
+        "tax",
+        "sdk"
+    ],
+    "homepage": "https://github.com/Three-Oh-Eight/laravel-payflo",
+    "support": {
+        "issues": "https://github.com/Three-Oh-Eight/laravel-payflo/issues",
+        "source": "https://github.com/Three-Oh-Eight/laravel-payflo"
+    },
+    "authors": [
+        {
+            "name": "Christoph Kempen",
+            "email": "christoph@downsized.nl"
+        }
+    ],
     "require": {
         "php": "^8.4",
         "illuminate/cache": "^12.0|^13.0",
@@ -10,8 +29,10 @@
         "illuminate/support": "^12.0|^13.0"
     },
     "require-dev": {
+        "laravel/pint": "^1.24",
         "orchestra/testbench": "^10.0",
-        "pestphp/pest": "^3.0|^4.0"
+        "pestphp/pest": "^3.0|^4.0",
+        "phpstan/phpstan": "^2.1"
     },
     "autoload": {
         "psr-4": {
@@ -23,6 +44,12 @@
             "ThreeOhEight\\Payflo\\Tests\\": "tests/"
         }
     },
+    "scripts": {
+        "test": "vendor/bin/pest",
+        "test:types": "vendor/bin/phpstan analyse",
+        "lint": "vendor/bin/pint",
+        "lint:test": "vendor/bin/pint --test"
+    },
     "extra": {
         "laravel": {
             "providers": [
@@ -31,6 +58,12 @@
             "aliases": {
                 "Payflo": "ThreeOhEight\\Payflo\\Facades\\Payflo"
             }
+        }
+    },
+    "config": {
+        "sort-packages": true,
+        "allow-plugins": {
+            "pestphp/pest-plugin": true
         }
     },
     "minimum-stability": "dev",

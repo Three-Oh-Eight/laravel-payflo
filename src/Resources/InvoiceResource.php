@@ -86,7 +86,10 @@ class InvoiceResource extends Resource
     /**
      * Create, finalize, and mark an invoice as paid in one call.
      *
-     * @return array{uuid: string, invoice_number: string, tax_total: float, total: float, ...}
+     * Returns the draft invoice payload from create() — call find() if you
+     * need post-finalize totals.
+     *
+     * @return array{uuid: string, invoice_number: string}
      */
     public function createAndFinalize(string $description, int $amountCents, ?string $notes = null): array
     {

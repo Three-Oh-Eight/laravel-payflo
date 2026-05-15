@@ -20,7 +20,7 @@ use ThreeOhEight\Payflo\Resources\VatResource;
  * @method static VatResource vat()
  * @method static CreditNoteResource creditNotes()
  *
- * @see \ThreeOhEight\Payflo\PayfloManager
+ * @see PayfloManager
  */
 class Payflo extends Facade
 {

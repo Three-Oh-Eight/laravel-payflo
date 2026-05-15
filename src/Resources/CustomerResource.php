@@ -26,7 +26,7 @@ class CustomerResource extends Resource
 
         $data = $this->unwrap($response->json());
 
-        if (! is_array($data) || ! isset($data['id'])) {
+        if (! isset($data['id'])) {
             throw new \RuntimeException('Payflo createCustomer: unexpected response: '.$response->body());
         }
 
@@ -46,9 +46,9 @@ class CustomerResource extends Resource
 
         $response->throw();
 
-        $data = $this->unwrap($response->json());
+        $items = $response->json('data') ?? [];
 
-        return ! empty($data) ? $data : null;
+        return ! empty($items) ? $items[0] : null;
     }
 
     /**
